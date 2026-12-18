@@ -1,0 +1,193 @@
+# Content for the single-page homepage (_layouts/home.liquid).
+# Name comes from first_name / middle_name / last_name in _config.yml.
+# Images are relative to assets/img/. Icons are Font Awesome 6 classes (https://fontawesome.com/icons).
+
+profile:
+  image: sara_tan.jpg
+  badge: AI Engineer
+  tags:
+    - { icon: fas fa-building, text: Huawei R&D UK }
+    - { icon: fas fa-brain, text: LLM Reasoning }
+    - { icon: fas fa-robot, text: Multi-Agent Systems }
+  # The bio text itself is the body of _pages/about.md.
+  # Optional highlighted call-out under the bio. Leave empty to hide.
+  callout:
+
+socials:
+  - { title: Email, icon: fas fa-envelope, url: "mailto:stan.suee@gmail.com", color: "#EA4335" }
+  - { title: LinkedIn, icon: fab fa-linkedin-in, url: "https://www.linkedin.com/in/sara-se-tan1/", color: "#0A66C2" }
+  - { title: GitHub, icon: fab fa-github, url: "https://github.com/Sara-Tan", color: "#333333" }
+
+# Navbar CV link. Use a site path (e.g. /cv/) or a PDF (e.g. /assets/pdf/cv.pdf). Leave empty to hide.
+cv_url:
+
+# Number of news items shown before "Show More".
+news_visible: 5
+news:
+  - icon: "📄"
+    date: 2027
+    text: >-
+      Our paper <a href="https://arxiv.org/abs/2609.37041"><em>Beam Search as Test-Time Self-Distillation via Counterfactual Contexts</em></a>
+      has been accepted at the <span class="venue">Fifteenth International Conference on Learning Representations (ICLR 2027)</span>.
+  - icon: "📄"
+    date: 2026
+    text: >-
+      Our preprint <a href="https://arxiv.org/abs/2611.32816"><em>SpatialArena: Where Do Geometric Foundation Models Stand?</em></a>,
+      benchmarking 52 geometric foundation models across five 3D perception tasks, is now available on <span class="venue">arXiv</span>.
+  - icon: "📄"
+    date: 2026
+    text: >-
+      Our paper <a href="https://arxiv.org/abs/2609.37041"><em>Beam Search as Test-Time Self-Distillation via Counterfactual Contexts</em></a>
+      has been accepted at the <span class="venue">NeurIPS 2026 Workshop on Towards Test-Time Continual Learning Agents</span>.
+  - icon: "💼"
+    date: 2026
+    text: >-
+      Joined <a href="https://www.eigent.ai/"><span class="highlight">Eigent AI</span></a> as a Research Scientist, developing 3D coding agents,
+      studying beam search for LLM self-distillation at inference time, and evaluating spatial reasoning in vision-language models.
+  - icon: "💼"
+    date: 2025
+    text: >-
+      Joined <span class="highlight">Huawei Technologies R&amp;D UK</span> as an AI Technical Engineer, working on inference-time LLM reasoning
+      and multi-agent systems.
+  - icon: "📄"
+    date: 2025
+    text: >-
+      First-author paper <a href="https://doi.org/10.1038/s41467-025-56744-7"><em>Tissue shear as a cue for aligning planar polarity in the
+      developing Drosophila wing</em></a> published in <span class="venue">Nature Communications</span>.
+  - icon: "🏆"
+    date: 2022
+    text: Received the <span class="highlight">Women Academic Researcher Award</span> (2022–2023).
+  - icon: "🛠️"
+    date: 2021
+    text: >-
+      Released <a href="https://doi.org/10.1242/dev.198952"><em>QuantifyPolarity</em></a>, an open-source toolkit for quantifying proteins and
+      cell morphology, published in <span class="venue">Development</span>.
+
+# Publications & Projects timeline (ordered by year; 3D Coding LLM Agent first).
+# For papers: set year, venue, authors (wrap your own name in <span class="me">...</span>), optional idea, links, figures.
+# For projects: set year, kind: Project, desc, optional video / image, links.
+publications_title: Selected Publications & Projects
+publications:
+  - title: "3D Coding LLM Agent"
+    year: 2026
+    kind: Project
+    image: projects/3d-coding-agent.jpg
+    video: /assets/video/LiteReality_vs_Ours_office.mp4
+    desc: >-
+      Produces high-quality 3D models and collects distilled data and reinforcement-learning trajectories for the mid- and post-training of coding LLMs. Orchestrates coding LLMs in a multi-agent workflow to generate high-fidelity 3D scenes from everyday user queries and videos, outperforming native frontier coding agents (e.g., Claude Code, Codex).
+    links:
+      - { name: Demo, icon: fas fa-play, url: "/litereality-vs-ours-office/" }
+  - title: "SpatialArena: Where Do Geometric Foundation Models Stand?"
+    year: 2026
+    venue: arXiv
+    authors: 'Yu Chen, Haosen Yang, <span class="me">Su Ee Tan</span>, Zhensong Zhang, Jifei Song, Jiankang Deng'
+    idea: An open benchmark evaluating 52 geometric foundation models across five 3D perception tasks with unified metrics and robust alignment.
+    links:
+      - { name: arXiv, icon: fas fa-file-pdf, url: "https://arxiv.org/abs/2611.32816" }
+    figure_source: Chen et al., arXiv:2611.32816 (2026)
+    figures:
+      - src: publications/spatialarena-fig1.jpg
+        caption: "Figure 1: Overview of the SpatialArena benchmark across tasks, datasets, sequence lengths, scene types, and 52 evaluated geometric foundation models."
+  - title: "Beam Search as Test-Time Self-Distillation via Counterfactual Contexts"
+    year: 2026
+    venue: ICLR 2027
+    authors: '<span class="me">Su Ee Tan</span>, Xiaotong Ji, Rasul Tutunov, Haitham Bou-Ammar, Matthieu Zimmer'
+    idea: A decoding method that steers the model towards better answers using contrastive prompts, with no retraining or reward models.
+    links:
+      - { name: OpenReview, icon: fas fa-arrow-up-right-from-square, url: "https://openreview.net/forum?id=zYUHbTHUw6" }
+      - { name: arXiv, icon: fas fa-file-pdf, url: "https://arxiv.org/abs/2609.37041" }
+    figure_source: Tan et al., arXiv:2609.37041 (2026)
+    figures:
+      - src: publications/neurips26-fig1.jpg
+        caption: "Figure 1: Inference efficiency of (a) Qwen2.5-7B and (b) DeepSeek-Math-7B-Instruct on MATH500."
+      - src: publications/neurips26-fig4.jpg
+        caption: "Figure 4: Pass@k on MATH500 for power sampling (PS), standard beam search (BS) and contrastive beam search (CBS), DeepSeek-Math-7B-Instruct."
+      - src: publications/neurips26-fig5.jpg
+        caption: "Figure 5: Best-of-16 accuracy for ten contrastive context pairs on MATH500, HumanEval and GPQA (Qwen2.5-7B)."
+  - title: "Research-Bot"
+    year: 2024
+    kind: Project
+    image: projects/research-bot.jpg
+    desc: Agentic AI tool for automated literature reviews. It analyzes your query, retrieves the most relevant papers from online and offline sources, and produces structured summaries with direct citations.
+  #- title: "QuantifyPolarity, a new tool-kit for measuring planar polarized protein distributions and cell properties in developing tissues"
+  # venue: Development
+  #  authors: '<span class="me">Su Ee Tan</span>, Weijie Tan, Katherine H. Fisher, David Strutt'
+  #  idea: Open-source image analysis software for quantifying planar polarity and cell properties, adopted by research institutions worldwide.
+  #  links:
+  #    - { name: Paper, icon: fas fa-file-pdf, url: "https://doi.org/10.1242/dev.198952" }
+  #    - { name: Download, icon: fab fa-github, url: "https://github.com/Sara-Tan/QuantifyPolarity" }
+  #    - { name: Video, icon: fab fa-youtube, url: "https://www.youtube.com/watch?v=SBmG2YnCpcI" }
+  #  figure_source: Tan et al., Development (2021), open access
+  # figures:
+  #    - src: publications/dev21-fig5.jpg
+  #      caption: "Fig. 5: QuantifyPolarity graphical user interface for quantification of planar cell polarity and cell shape."
+  #    - src: publications/quantifypolarity-video.jpg
+  #      caption: "QuantifyPolarity single image cell polarity and shape analysis tutorial"
+  #      video: "https://www.youtube.com/watch?v=SBmG2YnCpcI"
+  # - title: Automated Cell Segmentation and Tracking Toolkit with Machine Learning
+  #   year: 2018
+  #   kind: Project
+  #   image: projects/cell-tracking.jpg
+  #   video: /assets/video/cell-tracking.mp4
+  #   desc: Automated real-time cell segmentation and tracking graphical user interface (GUI) for quantitative analysis.
+  # - title: FibrosisQuant, Automated Quantification of Cystic Fibrosis
+  #   year: 2018
+  #   kind: Project
+  #   image: projects/fibrosisquant.jpg
+  #   desc: A robust yet user-friendly GUI for automated quantification of cystic fibrosis in human lung cell specimens.
+  # - title: Automated Protein Tracking and Quantification GUI
+  #   year: 2017
+  #   kind: Project
+  #   image: projects/protein-tracking.jpg
+  #   desc: An automated GUI for tracking and quantification of the morphology and dynamics of protein over time.
+  # - title: MRI Brain Tumor Detection Graphical User Interface
+  #   year: 2017
+  #   kind: Project
+  #   image: projects/mri-brain-tumor.jpg
+  #   desc: Medical imaging computer-aided diagnostic GUI for visualization and automated detection of brain tumor in MRI scans.
+
+# Each category forms a column, with the most recent entry first. Logo is optional.
+experience_title: Experience & Education
+experience:
+  - title: Research Scientist
+    category: Work
+    org: Eigent AI
+    url: "https://www.eigent.ai/"
+    icon: fas fa-laptop-code
+    period: Apr 2026 - Present
+    current: true
+    desc: Developing 3D coding agents, studying beam search for LLM self-distillation at inference time, and evaluating spatial reasoning in vision-language models.
+  - title: AI Technical Engineer
+    category: Work
+    org: Huawei Technologies R&D UK
+    url: "https://www.huawei.com/uk/"
+    icon: fas fa-microchip
+    period: 2025 - 2026
+    desc: Inference-time LLM reasoning, multi-agent systems for research intelligence and 3D scene reconstruction, AI technology foresight
+  - title: Postdoctoral Research Fellow
+    category: Work
+    org: University of Sheffield
+    url: "https://www.sheffield.ac.uk/"
+    icon: fas fa-microscope
+    desc: Wellcome Trust-funded neuroscience research focusing on learning and memory mechanisms in animal model and artificial neural networks.
+  - title: PhD in Neuroscience
+    category: Education
+    org: University of Sheffield
+    url: "https://www.sheffield.ac.uk/"
+    icon: fas fa-graduation-cap
+    desc: Marie Skłodowska-Curie Actions ITN Scholar; Neuroscience, Artificial Neural Networks
+  - title: MSc in Electronics Engineering
+    category: Education
+    org: RWTH Aachen University
+    url: "https://www.rwth-aachen.de/"
+    icon: fas fa-graduation-cap
+    desc: European Erasmus Mundus Scholar
+
+awards:
+  - { icon: "🏆", text: "Women Academic Researcher Award (2022-2023)" }
+  - { icon: "🥇", text: "Best Research Poster" }
+  - { icon: "🏆", text: "Marie Skłodowska-Curie Actions ITN Scholarship" }
+  - { icon: "🏆", text: "European Erasmus Mundus Scholarship" }
+  - { icon: "🏆", text: "Huawei Scholarship" }
+
+footer: Built with <i class="fas fa-heart"></i> using Jekyll.

@@ -1,0 +1,406 @@
+{% assign home = site.data.home %}
+{% capture full_name %}{{ site.first_name }}{% if site.middle_name %} {{ site.middle_name }}{% endif %} {{ site.last_name }}{% endcapture %}
+{% capture short_name %}{{ site.first_name }} {{ site.last_name }}{% endcapture %}
+{% if home.profile.image %}
+  {% assign profile_img = home.profile.image | prepend: '/assets/img/' | relative_url %}
+{% endif %}
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    {% include metadata.liquid %}
+    {% if site.icon.size <= 4 %}
+      <link
+        rel="shortcut icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{ site.icon }}</text></svg>"
+      >
+    {% elsif site.icon != blank %}
+      <link rel="shortcut icon" href="{{ site.icon | prepend: '/assets/img/' | relative_url | bust_file_cache }}">
+    {% endif %}
+    <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+    <script>
+      (function () {
+        var t = localStorage.getItem('theme');
+        var dark = t === 'dark' || ((!t || t === 'system') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      })();
+    </script>
+  </head>
+
+  <body class="home-page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar" aria-label="Primary">
+      <div class="navbar-container">
+        <a href="#home" class="navbar-logo" aria-label="{{ short_name }} home">
+          {% if profile_img %}<img class="navbar-logo-image" src="{{ profile_img }}" alt="">{% endif %}
+          <span>{{ short_name }}</span>
+        </a>
+
+        <button
+          class="navbar-toggle"
+          id="navbarToggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-controls="navbarMenu"
+          aria-expanded="false"
+        >
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="navbar-menu" id="navbarMenu">
+          <div class="navbar-mobile-header">
+            {% if profile_img %}<img src="{{ profile_img }}" alt="">{% endif %}
+            <div>
+              <strong>{{ short_name }}</strong>
+              <span>{{ home.profile.badge }}</span>
+            </div>
+            <button class="navbar-close" id="navbarClose" type="button" aria-label="Close navigation menu">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          {% if home.news.size > 0 -%}
+            <a href="#news" class="navbar-link"><i class="fas fa-star"></i> Highlights</a>
+          {%- endif %}
+          {% if home.publications.size > 0 -%}
+            <a href="#publications" class="navbar-link">
+              <i class="fas fa-file-alt"></i> {{ home.publications_title | default: 'Publications & Projects' }}
+            </a>
+          {%- endif %}
+          {% if home.experience.size > 0 -%}
+            <a href="#experience" class="navbar-link"><i class="fas fa-briefcase"></i> Experience</a>
+          {%- endif %}
+          {% if home.awards.size > 0 -%}
+            <a href="#awards" class="navbar-link"><i class="fas fa-trophy"></i> Awards</a>
+          {%- endif %}
+          {% if home.cv_url %}
+            <a href="{{ home.cv_url | relative_url }}" class="navbar-link"><i class="fas fa-file-lines"></i> CV</a>
+          {% endif %}
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+            <i class="fas fa-sun"></i>
+            <i class="fas fa-moon"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <div class="navbar-overlay" id="navbarOverlay"></div>
+
+    <a href="#home" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+
+    <main class="main-container" id="main-content">
+      <!-- Intro -->
+      <section class="glass-card" id="home">
+        <div class="profile-container">
+          <div class="profile-media">
+            {% if profile_img %}
+              <div class="profile-image-wrapper">
+                <img class="profile-image" src="{{ profile_img }}" alt="{{ short_name }}">
+              </div>
+            {% endif %}
+            <div class="social-links">
+              {% for s in home.socials %}
+                <a
+                  href="{{ s.url }}"
+                  class="social-link"
+                  title="{{ s.title }}"
+                  aria-label="{{ s.title }}"
+                  style="--hover-color: {{ s.color | default: 'var(--accent)' }};"
+                  {% unless s.url contains 'mailto:' %}
+                    target="_blank" rel="noopener noreferrer"
+                  {% endunless %}
+                >
+                  <i class="{{ s.icon }}"></i>
+                </a>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="profile-content">
+            <div>
+              <h1 class="profile-name">{{ full_name }}</h1>
+              {% if home.profile.badge -%}
+                <span class="profile-badge">{{ home.profile.badge }}</span>
+              {%- endif %}
+            </div>
+            {% if home.profile.tags %}
+              <div class="profile-tags">
+                {% for tag in home.profile.tags %}
+                  <span class="tag">
+                    {%- if tag.icon %}<i class="{{ tag.icon }}"></i> {% endif -%}
+                    {{- tag.text -}}
+                  </span>
+                {% endfor %}
+              </div>
+            {% endif %}
+            <div class="profile-description">{{ content }}</div>
+            {% if home.profile.callout and home.profile.callout != '' %}
+              <p class="profile-callout">
+                <i class="fas fa-bullhorn" aria-hidden="true"></i>
+                <span>{{ home.profile.callout }}</span>
+              </p>
+            {% endif %}
+          </div>
+        </div>
+      </section>
+
+      <!-- News -->
+      {% if home.news.size > 0 %}
+        {% assign news_visible = home.news_visible | default: 5 %}
+        <section class="glass-card" id="news">
+          <div class="section-header">
+            <div class="icon-wrapper"><i class="fas fa-star"></i></div>
+            <h2>Highlights</h2>
+          </div>
+          <div class="news-list" id="newsList">
+            {% for item in home.news %}
+              <div class="news-item{% if forloop.index > news_visible %} is-hidden{% endif %}">
+                <span class="news-icon">{{ item.icon }}</span>
+                <span class="news-date">{{ item.date }}</span>
+                <span class="news-text">{{ item.text }}</span>
+              </div>
+            {% endfor %}
+          </div>
+          {% if home.news.size > news_visible %}
+            <div class="show-more-container">
+              <button type="button" class="show-more-btn" id="newsToggle" aria-expanded="false" aria-controls="newsList">
+                <i class="fas fa-chevron-down"></i> <span>Show More</span>
+              </button>
+            </div>
+          {% endif %}
+        </section>
+      {% endif %}
+
+      <!-- Publications & Projects -->
+      {% if home.publications.size > 0 %}
+        {% assign paper_count = 0 %}
+        {% assign project_count = 0 %}
+        {% for pub in home.publications %}
+          {% if pub.kind == 'Project' %}
+            {% assign project_count = project_count | plus: 1 %}
+          {% else %}
+            {% assign paper_count = paper_count | plus: 1 %}
+          {% endif %}
+        {% endfor %}
+        <section class="glass-card" id="publications">
+          <div class="section-header">
+            <div class="icon-wrapper"><i class="fas fa-scroll"></i></div>
+            <h2>{{ home.publications_title | default: 'Publications & Projects' }}</h2>
+          </div>
+
+          <div class="pub-hint">
+            <span><i class="fas fa-lightbulb"></i> Hover or tap the lightbulb beside author names to see the main idea</span>
+            <span class="pub-count">
+              <i class="fas fa-file-alt"></i> {{ paper_count }} publications
+              {%- if project_count > 0 %} &middot; {{ project_count }} projects{% endif -%}
+            </span>
+          </div>
+
+          <div class="pub-list pub-timeline">
+            {% for pub in home.publications %}
+              {% assign has_media = false %}
+              {% if pub.video or pub.figures.size > 0 or pub.image %}
+                {% assign has_media = true %}
+              {% endif %}
+              <article class="pub-item{% unless has_media %} no-image{% endunless %}">
+                <div class="pub-timeline-marker" aria-hidden="true">
+                  <span class="pub-dot{% if pub.kind == 'Project' %} is-project{% endif %}"></span>
+                </div>
+                {% if pub.video %}
+                  <div class="pub-thumbs">
+                    <video
+                      class="pub-media-video project-video"
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                      controls
+                      preload="metadata"
+                      {% if pub.image %}
+                        poster="{{ pub.image | prepend: '/assets/img/' | relative_url }}"
+                      {% endif %}
+                      aria-label="{{ pub.title | escape }} demo video"
+                    >
+                      <source src="{{ pub.video | relative_url }}" type="video/mp4">
+                    </video>
+                  </div>
+                {% elsif pub.figures.size > 0 %}
+                  <div class="pub-thumbs{% if pub.figures.size > 1 %} is-multi{% endif %}">
+                    {% for fig in pub.figures %}
+                      {% if fig.video %}
+                        <a
+                          class="pub-figure pub-video"
+                          href="{{ fig.video }}"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Watch {{ fig.caption | escape }} on YouTube"
+                        >
+                          <img src="{{ fig.src | prepend: '/assets/img/' | relative_url }}" alt="{{ fig.caption | escape }}" loading="lazy">
+                          <span class="play-icon" aria-hidden="true"><i class="fas fa-play"></i></span>
+                        </a>
+                      {% else %}
+                        {% capture fig_caption %}{{ fig.caption }}{% if pub.figure_source %} Source: {{ pub.figure_source }}.{% endif %}{% endcapture %}
+                        <button
+                          type="button"
+                          class="pub-figure"
+                          data-src="{{ fig.src | prepend: '/assets/img/' | relative_url }}"
+                          data-caption="{{ fig_caption | strip | escape }}"
+                          aria-label="Enlarge {{ fig.caption | escape }}"
+                        >
+                          <img src="{{ fig.src | prepend: '/assets/img/' | relative_url }}" alt="{{ fig.caption | escape }}" loading="lazy">
+                        </button>
+                      {% endif %}
+                    {% endfor %}
+                  </div>
+                {% elsif pub.image %}
+                  <div class="pub-thumbs">
+                    <button
+                      type="button"
+                      class="pub-figure"
+                      data-src="{{ pub.image | prepend: '/assets/img/' | relative_url }}"
+                      data-caption="{{ pub.title | escape }}"
+                      aria-label="Enlarge {{ pub.title | escape }}"
+                    >
+                      <img src="{{ pub.image | prepend: '/assets/img/' | relative_url }}" alt="{{ pub.title | escape }}" loading="lazy">
+                    </button>
+                  </div>
+                {% endif %}
+                <div class="pub-body">
+                  {% if pub.year or pub.venue or pub.kind %}
+                    <div class="pub-meta">
+                      {% if pub.year -%}
+                        <span class="pub-year">{{ pub.year }}</span>
+                      {%- endif %}
+                      {% if pub.venue -%}
+                        <span class="pub-badge">{{ pub.venue }}</span>
+                      {%- elsif pub.kind -%}
+                        <span class="pub-badge is-project">{{ pub.kind }}</span>
+                      {%- endif %}
+                    </div>
+                  {% endif %}
+                  <h3 class="pub-title">{{ pub.title }}</h3>
+                  {% if pub.authors %}
+                    <div class="pub-authors">
+                      {{ pub.authors }}
+                      {% if pub.idea %}
+                        <span class="idea-tooltip" tabindex="0" role="button" aria-label="Show main idea">
+                          <span class="idea-icon">💡</span>
+                          <span class="tooltip-text" role="tooltip">{{ pub.idea }}</span>
+                        </span>
+                      {% endif %}
+                      {% if pub.note -%}
+                        <span class="pub-note">{{ pub.note }}</span>
+                      {%- endif %}
+                    </div>
+                  {% endif %}
+                  {% if pub.desc %}
+                    <p class="pub-desc">{{ pub.desc }}</p>
+                  {% endif %}
+                  {% if pub.links.size > 0 %}
+                    <div class="pub-item-links">
+                      {% for link in pub.links %}
+                        <a
+                          href="{% if link.url contains '://' %}{{ link.url }}{% else %}{{ link.url | relative_url }}{% endif %}"
+                          class="pub-link"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {% if link.icon %}<i class="{{ link.icon }}"></i> {% endif -%}
+                          {{- link.name }}
+                        </a>
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      <!-- Experience -->
+      {% if home.experience.size > 0 %}
+        <section class="glass-card" id="experience">
+          <div class="section-header">
+            <div class="icon-wrapper"><i class="fas fa-laptop-code"></i></div>
+            <h2>{{ home.experience_title | default: 'Experience' }}</h2>
+          </div>
+          {% assign experience_groups = home.experience | group_by: 'category' %}
+          <div class="experience-grid">
+            {% for group in experience_groups %}
+              <section class="experience-column">
+                <h3 class="experience-category">{{ group.name }}</h3>
+                {% for exp in group.items %}
+                  <article class="experience-item">
+                    <div class="experience-header">
+                      <div class="experience-logo" aria-hidden="true">
+                        {% if exp.logo %}
+                          <img src="{{ exp.logo | prepend: '/assets/img/' | relative_url }}" alt="">
+                        {% else %}
+                          <i class="{{ exp.icon | default: 'fas fa-briefcase' }}"></i>
+                        {% endif %}
+                      </div>
+                      <div>
+                        {% if exp.period or exp.current %}
+                          <div class="experience-period">
+                            {{ exp.period }}
+                            {% if exp.current -%}
+                              <span class="experience-current">Current</span>
+                            {%- endif %}
+                          </div>
+                        {% endif %}
+                        <h4 class="experience-title">{{ exp.title }}</h4>
+                        {% if exp.url %}
+                          <a class="experience-org" href="{{ exp.url }}" target="_blank" rel="noopener noreferrer">{{ exp.org }}</a>
+                        {% else %}
+                          <span class="experience-org">{{ exp.org }}</span>
+                        {% endif %}
+                      </div>
+                    </div>
+                    {% if exp.desc %}
+                      <p class="experience-desc">{{ exp.desc }}</p>
+                    {% endif %}
+                  </article>
+                {% endfor %}
+              </section>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      <!-- Awards -->
+      {% if home.awards.size > 0 %}
+        <section class="glass-card" id="awards">
+          <div class="section-header">
+            <div class="icon-wrapper"><i class="fas fa-medal"></i></div>
+            <h2>Awards &amp; Honors</h2>
+          </div>
+          <div class="award-list">
+            {% for award in home.awards %}
+              <div class="award-item">
+                <span class="award-icon">{{ award.icon }}</span>
+                <span class="award-date">{{ award.date }}</span>
+                <span class="award-text">{{ award.text }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      <footer class="footer">
+        &copy; {{ 'now' | date: '%Y' }}
+        {{ short_name -}}
+        {%- if home.footer %} &bull; {{ home.footer }}{% endif %}
+      </footer>
+    </main>
+
+    <!-- Figure lightbox -->
+    <dialog class="figure-dialog" id="figureDialog" aria-label="Figure">
+      <button type="button" class="dialog-close" id="figureClose" aria-label="Close"><i class="fas fa-times"></i></button>
+      <img id="figureImg" alt="">
+      <p id="figureCaption"></p>
+    </dialog>
+
+    <script src="{{ '/assets/js/home.js' | relative_url | bust_file_cache }}"></script>
+  </body>
+</html>
